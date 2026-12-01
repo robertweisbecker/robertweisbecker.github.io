@@ -6,6 +6,8 @@ export const frontmatter = {
   team: [{ name: "Marianne Epstein", role: "UX", url: "https://www.marianneepstein.com/" }, { name: "Alyssa Kjar", role: "UX", url: "https://www.linkedin.com/in/alyssakjar/" }, { name: "Jey Nandakumar", role: "Engineering" }, { role: "+ more" }],
 };
 
+import foundryLight from "@/public/assets/udl/foundry-light.png";
+import foundryDark from "@/public/assets/udl/foundry-dark.png";
 import udlStylesFoundry from "@/media/assets/udl/styles-foundry.png";
 import udlStylesHomeroom from "@/media/assets/udl/styles-homeroom.png";
 import udlThemePreviews from "@/media/assets/furnace/theme-previews.png";
@@ -36,11 +38,13 @@ import udlStorybook from "@/media/assets/udl/storybook.png";
 <figure data-media className="not-prose relative my-0 flex w-full flex-col items-center gap-1.5 self-center max-sm:-mx-4 max-sm:w-[calc(100%+(--spacing(8)))] max-sm:max-w-[unset]">
   <div className="w-full bg-card py-1 shadow-border-sm sm:rounded-xl sm:px-1 sm:squircle dark:bg-muted">
     <div className="relative w-full overflow-hidden sm:rounded-[calc(var(--radius-xl)---spacing(1))] sm:squircle" style={{ aspectRatio: "16 / 9" }}>
-      <div className="absolute inset-0 bg-cover bg-top bg-no-repeat dark:hidden" style={{ backgroundImage: "url(/assets/udl/foundry-light.png)" }} />
-      <div className="absolute inset-0 hidden bg-cover bg-top bg-no-repeat dark:block" style={{ backgroundImage: "url(/assets/udl/foundry-dark.png)" }} />
+      <CaseStudyPhoto src={foundryLight} alt="Foundry in light mode" fill sizes="(max-width: 768px) 100vw, 720px" className="object-cover object-top dark:hidden" />
+      <CaseStudyPhoto src={foundryDark} alt="Foundry in dark mode" fill sizes="(max-width: 768px) 100vw, 720px" className="object-cover object-top hidden dark:block" />
     </div>
   </div>
 </figure>
+
+<CaseStudyPreviews />
 
 ## Background
 

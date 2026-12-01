@@ -12,6 +12,9 @@ export const frontmatter = {
   ],
 };
 
+import device01 from "@/public/assets/thesis/thesis-device-img-01.png";
+import device02 from "@/public/assets/thesis/thesis-device-img-02.png";
+import device03 from "@/public/assets/thesis/thesis-device-img-03.png";
 import thesisOverview from "@/media/assets/thesis/thesis-1.png";
 import thesisTwineFlow from "@/media/assets/thesis/twine-flow.png";
 import thesisEmma from "@/media/assets/thesis/emma.png";
@@ -20,6 +23,8 @@ import thesisTool from "@/media/assets/thesis/tool.png";
 In December 2017, I completed a Master's in User Experience Design at <LinkOut href="https://www.mica.edu/graduate-programs/ux-design-mps/" text="MICA" />. For my thesis project, I explored how to translate immigration application paperwork into a more user-friendly format via conversational interfaces.
 
 <Image src={thesisOverview} alt="Thesis project overview" priority />
+
+<CaseStudyPreviews />
 
 ## Problem Space
 
@@ -130,9 +135,9 @@ My aim was to instill confidence by increasing the fidelity of the prototype and
 - Conform to users' mental models → don't rely exclusively upon chat
 
 <LayoutGrid variant="threeUp">
-  <img src="/assets/thesis/thesis-device-img-01.png" alt="Device screenshot 1" />
-  <img src="/assets/thesis/thesis-device-img-03.png" alt="Device screenshot 2" />
-  <img src="/assets/thesis/thesis-device-img-02.png" alt="Device screenshot 3" />
+  <CaseStudyPhoto src={device01} sizes="(max-width: 640px) 100vw, 240px" alt="Device screenshot 1" />
+  <CaseStudyPhoto src={device03} sizes="(max-width: 640px) 100vw, 240px" alt="Device screenshot 2" />
+  <CaseStudyPhoto src={device02} sizes="(max-width: 640px) 100vw, 240px" alt="Device screenshot 3" />
   <Video aspectRatio={698 / 1240} poster="/assets/thesis/thesis-v2-1-poster.webp">
     <source src="/assets/thesis/thesis-v2-1.mov" />
   </Video>

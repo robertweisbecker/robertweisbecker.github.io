@@ -11,10 +11,10 @@ import * as React from "react";
 import { createPortal } from "react-dom";
 import { ArrowsExpandIcon, XIcon } from "@/components/icons";
 import { imageSrc } from "@/lib/image-src";
-import { Lightbox } from "@/components/ui/lightbox";
+import { lightboxImage } from "@/lib/lightbox-image";
 import NextImage, { type StaticImageData } from "next/image";
 
-import { LightboxBoundary, lightboxImage, useLightboxGroup } from "./page-lightbox";
+import { PageImageTrigger, LightboxBoundary, useLightboxGroup } from "./page-lightbox";
 
 const SPRING = { type: "spring" as const, damping: 28, stiffness: 220 };
 const MotionNextImage = m.create(NextImage);
@@ -106,7 +106,7 @@ export function ImageModal(props: ImageModalProps) {
 function PageFigure(props: ImageModalProps) {
   const { src, alt, caption } = props;
   const text = typeof caption === "string" ? caption : undefined;
-  const images = React.useMemo(() => [lightboxImage(src, alt ?? text ?? "", text)], [src, alt, text]);
+  const images = React.useMemo(() => [{ ...lightboxImage(src, alt ?? text ?? "", text), inline: true }], [src, alt, text]);
   const { anchor, index } = useLightboxGroup(images);
   return (
     <>
@@ -133,7 +133,7 @@ export function LightboxFigure({
         className
       )}
     >
-      <Lightbox.Trigger
+      <PageImageTrigger
         index={Math.max(0, index)}
         disabled={index < 0}
         type="button"
@@ -168,7 +168,7 @@ export function LightboxFigure({
             </span>
           </>
         )}
-      </Lightbox.Trigger>
+      </PageImageTrigger>
 
       {caption && <figcaption className="mx-auto text-center text-xs text-muted-foreground">{caption}</figcaption>}
     </figure>

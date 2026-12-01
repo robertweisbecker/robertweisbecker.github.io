@@ -84,7 +84,7 @@ import { IconAlertTriangle, IconFolderOff, IconInfoCircle, IconSearch, IconUser 
 import Link from "next/link";
 import * as React from "react";
 import { Section } from "@/components/blocks/section";
-import { PageLightbox } from "@/components/blocks/page-lightbox";
+import { CaseStudyPreviews, PageLightbox } from "@/components/blocks/page-lightbox";
 import { RamkaQaExamples } from "@/components/prototypes/ramka/review";
 
 const FRAMEWORKS = [
@@ -941,6 +941,10 @@ export function ComponentDemos() {
               <ImageModalDrawer src={forgeBeforeDemo} caption="Click the expand icon to view fullscreen." />
             </div>
           </div>
+          <div className="max-w-56">
+            <CaseStudyPreviews layout="grid" />
+          </div>
+          <CaseStudyPreviews layout="strip" />
           <RamkaQaExamples />
         </Section>
 

@@ -14,9 +14,10 @@ import nprMapAfter from "@/media/assets/npr/map-after.png";
 import nprMapUi from "@/media/assets/npr/map-ui.png";
 import nprMapSidebar from "@/media/assets/npr/map-sidebar.png";
 import nprMapDetail from "@/media/assets/npr/map-detail.png";
-import NextImage from "next/image";
 
 <ImageToggle before={nprMapBefore} after={nprMapAfter} />
+
+<CaseStudyPreviews />
 
 ## Background
 
@@ -47,7 +48,7 @@ Initially, stations were listed in the sidebar with only their callsigns as iden
 We expanded these list items into cards that included each station's callsign, location, and logo, along with labeled controls to differentiate between coverages and contour toggles.
 
 <div className="not-prose overflow-hidden rounded-xl bg-muted p-2 lg:p-4">
-  <NextImage src={nprMapSidebar} alt="Station sidebar cards" sizes="280px" placeholder="blur" className="mx-auto h-auto w-full max-w-[280px] shadow-2xl" />
+  <CaseStudyPhoto src={nprMapSidebar} alt="Station sidebar cards" sizes="280px" placeholder="blur" className="mx-auto h-auto w-full max-w-[280px] shadow-2xl" />
 </div>
 
 ### Station Detail
@@ -55,7 +56,7 @@ We expanded these list items into cards that included each station's callsign, l
 To accommodate the need for more in-depth station information, we added a detail view in the sidebar when users clicked on a station. Demographic information, previously located in a modal, was moved into the station detail view to provide access without navigating away from the map.
 
 <div className="not-prose overflow-hidden rounded-xl bg-muted p-2 lg:p-4">
-  <NextImage src={nprMapDetail} alt="Station detail view" sizes="(max-width: 768px) 100vw, 720px" placeholder="blur" className="h-auto w-full" />
+  <CaseStudyPhoto src={nprMapDetail} alt="Station detail view" sizes="(max-width: 768px) 100vw, 720px" placeholder="blur" className="h-auto w-full" />
 </div>
 
 ### Navigation & Controls

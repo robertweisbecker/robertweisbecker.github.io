@@ -1,12 +1,13 @@
 "use client";
 
 import { ImageModal, LightboxFigure } from "@/components/blocks/image-modal";
-import { LightboxBoundary, lightboxImage, useLightboxGroup } from "./page-lightbox";
+import { LightboxBoundary, useLightboxGroup } from "./page-lightbox";
 import type { ImageProps } from "@/components/image";
 import { Badge } from "@/components/ui/badge";
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable";
 import { Slider } from "@/components/ui/slider";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { lightboxImage } from "@/lib/lightbox-image";
 import NextImage, { type StaticImageData } from "next/image";
 import * as React from "react";
 
@@ -109,8 +110,8 @@ function ImageTabs({ before, after, tab1 = "Before", tab2 = "After", imageProps 
   const text = typeof caption === "string" ? caption : undefined;
   const images = React.useMemo(
     () => [
-      { ...lightboxImage(before, tab1, text ? `${tab1} · ${text}` : tab1), reveal: () => handleTabChange("before") },
-      { ...lightboxImage(after, tab2, text ? `${tab2} · ${text}` : tab2), reveal: () => handleTabChange("after") },
+      { ...lightboxImage(before, tab1, text ? `${tab1} · ${text}` : tab1), inline: true, reveal: () => handleTabChange("before") },
+      { ...lightboxImage(after, tab2, text ? `${tab2} · ${text}` : tab2), inline: true, reveal: () => handleTabChange("after") },
     ],
     [before, after, tab1, tab2, text, handleTabChange]
   );
