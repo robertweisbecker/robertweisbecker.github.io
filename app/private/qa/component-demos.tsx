@@ -84,6 +84,7 @@ import { IconAlertTriangle, IconFolderOff, IconInfoCircle, IconSearch, IconUser 
 import Link from "next/link";
 import * as React from "react";
 import { Section } from "@/components/blocks/section";
+import { PageLightbox } from "@/components/blocks/page-lightbox";
 import { RamkaQaExamples } from "@/components/prototypes/ramka/review";
 
 const FRAMEWORKS = [
@@ -925,33 +926,34 @@ export function ComponentDemos() {
         </div>
       </Section>
 
-      <Section title="Image Modal">
-        <div className="grid max-w-md gap-8">
-          <div className="grid gap-2">
-            <p className="text-sm font-medium">Case study modal</p>
-            <p className="text-xs text-muted-foreground">
-              Closed frame, border, caption, and expand control stay in place. Opening uses the Ramka lightbox.
-            </p>
-            <ImageModal src={forgeBeforeDemo} caption="Click the expand icon to view fullscreen." />
+      <PageLightbox label="QA image gallery">
+        <Section title="Image Modal">
+          <div className="grid max-w-md gap-8">
+            <div className="grid gap-2">
+              <p className="text-sm font-medium">Case study modal</p>
+              <p className="text-xs text-muted-foreground">
+                Open the figure and browse into the Before and After tab images below. Closing on a tab image selects that tab.
+              </p>
+              <ImageModal src={forgeBeforeDemo} caption="Click the expand icon to view fullscreen." />
+            </div>
+            <div className="grid gap-2">
+              <p className="text-sm font-medium">Drawer prototype</p>
+              <ImageModalDrawer src={forgeBeforeDemo} caption="Click the expand icon to view fullscreen." />
+            </div>
           </div>
-          <div className="grid gap-2">
-            <p className="text-sm font-medium">Drawer prototype</p>
-            <ImageModalDrawer src={forgeBeforeDemo} caption="Click the expand icon to view fullscreen." />
+          <RamkaQaExamples />
+        </Section>
+
+        <Section title="Image Toggle">
+          <div className="max-w-md">
+            <ImageToggle
+              before={forgeBeforeDemo}
+              after={forgeAfterDemo}
+              imageProps={{ caption: "Hover or focus the tabs to prepare the alternate image." }}
+            />
           </div>
-        </div>
-        <RamkaQaExamples />
-      </Section>
-
-      <Section title="Image Toggle">
-        <div className="max-w-md">
-          <ImageToggle
-            before={forgeBeforeDemo}
-            after={forgeAfterDemo}
-            imageProps={{ caption: "Hover or focus the tabs to prepare the alternate image." }}
-          />
-        </div>
-      </Section>
-
+        </Section>
+      </PageLightbox>
       <Section title="Pagination">
         <Pagination
           previous={{ href: "/private/qa", title: "Previous page" }}

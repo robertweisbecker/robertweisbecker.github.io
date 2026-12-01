@@ -1,7 +1,8 @@
 "use client";
 
-import { ImageModal } from "@/components/blocks/image-modal";
-import { Image, type ImageProps } from "@/components/image";
+import { ImageModal, LightboxFigure } from "@/components/blocks/image-modal";
+import { LightboxBoundary, lightboxImage, useLightboxGroup } from "./page-lightbox";
+import type { ImageProps } from "@/components/image";
 import { Badge } from "@/components/ui/badge";
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable";
 import { Slider } from "@/components/ui/slider";
@@ -21,24 +22,6 @@ interface ImageToggleProps {
 
 export function ImageToggle({ before, after, tab1 = "Before", tab2 = "After", mode = "tabs", imageProps }: ImageToggleProps) {
   const [sliderValue, setSliderValue] = React.useState(0);
-  const [activeTab, setActiveTab] = React.useState<"before" | "after">("before");
-  const [shouldLoadAfter, setShouldLoadAfter] = React.useState(false);
-
-  const prepareAfterImage = React.useCallback(() => {
-    setShouldLoadAfter(true);
-  }, []);
-
-  const handleTabChange = React.useCallback((value: "before" | "after" | null) => {
-    if (value !== "before" && value !== "after") {
-      return;
-    }
-
-    if (value === "after") {
-      setShouldLoadAfter(true);
-    }
-    setActiveTab(value);
-  }, []);
-
   if (mode === "comparison") {
     return (
       <figure className="not-prose flex flex-col justify-center">
@@ -97,6 +80,42 @@ export function ImageToggle({ before, after, tab1 = "Before", tab2 = "After", mo
   }
 
   return (
+    <LightboxBoundary>
+      <ImageTabs {...{ before, after, tab1, tab2, imageProps }} />
+    </LightboxBoundary>
+  );
+}
+
+function ImageTabs({ before, after, tab1 = "Before", tab2 = "After", imageProps }: ImageToggleProps) {
+  const [activeTab, setActiveTab] = React.useState<"before" | "after">("before");
+  const [shouldLoadAfter, setShouldLoadAfter] = React.useState(false);
+
+  const prepareAfterImage = React.useCallback(() => {
+    setShouldLoadAfter(true);
+  }, []);
+
+  const handleTabChange = React.useCallback((value: "before" | "after" | null) => {
+    if (value !== "before" && value !== "after") {
+      return;
+    }
+
+    if (value === "after") {
+      setShouldLoadAfter(true);
+    }
+    setActiveTab(value);
+  }, []);
+
+  const caption = imageProps?.caption;
+  const text = typeof caption === "string" ? caption : undefined;
+  const images = React.useMemo(
+    () => [
+      { ...lightboxImage(before, tab1, text ? `${tab1} · ${text}` : tab1), reveal: () => handleTabChange("before") },
+      { ...lightboxImage(after, tab2, text ? `${tab2} · ${text}` : tab2), reveal: () => handleTabChange("after") },
+    ],
+    [before, after, tab1, tab2, text, handleTabChange]
+  );
+  const { anchor, index } = useLightboxGroup(images);
+  return (
     <Tabs
       value={activeTab}
       onValueChange={handleTabChange}
@@ -104,17 +123,19 @@ export function ImageToggle({ before, after, tab1 = "Before", tab2 = "After", mo
       onFocusCapture={prepareAfterImage}
       className="not-prose w-full min-w-0"
     >
+      <span hidden ref={anchor} />
       <TabsList className="-ms-2" variant="pill">
         <TabsTrigger value="before">{tab1}</TabsTrigger>
         <TabsTrigger value="after">{tab2}</TabsTrigger>
       </TabsList>
       {/* <div className="-mx-4 w-[calc(100%+(--spacing(8)))]"> */}
       <TabsContent value="before">
-        <Image src={before} alt={`${tab1} image`} caption={imageProps?.caption} className="mt-0" />
+        <LightboxFigure index={index} src={before} alt={`${tab1} image`} caption={imageProps?.caption} className="mt-0" />
       </TabsContent>
       <TabsContent value="after" keepMounted={shouldLoadAfter}>
         {shouldLoadAfter && (
-          <Image
+          <LightboxFigure
+            index={index < 0 ? -1 : index + 1}
             src={after}
             alt={`${tab2} image`}
             caption={imageProps?.caption}

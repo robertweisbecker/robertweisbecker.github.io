@@ -11,8 +11,10 @@ import * as React from "react";
 import { createPortal } from "react-dom";
 import { ArrowsExpandIcon, XIcon } from "@/components/icons";
 import { imageSrc } from "@/lib/image-src";
-import { Lightbox, type LightboxItem } from "@/components/ui/lightbox";
+import { Lightbox } from "@/components/ui/lightbox";
 import NextImage, { type StaticImageData } from "next/image";
+
+import { LightboxBoundary, lightboxImage, useLightboxGroup } from "./page-lightbox";
 
 const SPRING = { type: "spring" as const, damping: 28, stiffness: 220 };
 const MotionNextImage = m.create(NextImage);
@@ -20,6 +22,7 @@ const MotionNextImage = m.create(NextImage);
 export interface ImageModalProps {
   src: StaticImageData;
   src2?: StaticImageData;
+  alt?: string;
   caption?: React.ReactNode;
   portrait?: boolean;
   className?: string;
@@ -92,70 +95,83 @@ function ModalImage({ src, alt, imgAspect }: { src: StaticImageData; alt: string
   );
 }
 
-export function ImageModal({ src, caption, className }: ImageModalProps) {
-  const alt = typeof caption === "string" ? caption : "";
-  const item: LightboxItem = {
-    src: src.src,
-    thumb: src.src,
-    alt,
-    caption: alt || undefined,
-    width: src.width,
-    height: src.height,
-  };
-
+export function ImageModal(props: ImageModalProps) {
   return (
-    <Lightbox.Root>
-      <figure
-        data-media
+    <LightboxBoundary>
+      <PageFigure {...props} />
+    </LightboxBoundary>
+  );
+}
+
+function PageFigure(props: ImageModalProps) {
+  const { src, alt, caption } = props;
+  const text = typeof caption === "string" ? caption : undefined;
+  const images = React.useMemo(() => [lightboxImage(src, alt ?? text ?? "", text)], [src, alt, text]);
+  const { anchor, index } = useLightboxGroup(images);
+  return (
+    <>
+      <span hidden ref={anchor} />
+      <LightboxFigure {...props} index={index} />
+    </>
+  );
+}
+
+export function LightboxFigure({
+  src,
+  caption,
+  alt = typeof caption === "string" ? caption : "",
+  className,
+  index,
+  loading,
+}: ImageModalProps & { index: number; loading?: "lazy" | "eager" }) {
+  return (
+    <figure
+      data-media
+      className={cn(
+        "group/figure flex w-full flex-col items-center justify-center gap-1.5",
+        "max-sm:-mx-4 max-sm:w-[calc(100%+(--spacing(8)))] max-sm:max-w-[unset]",
+        className
+      )}
+    >
+      <Lightbox.Trigger
+        index={Math.max(0, index)}
+        disabled={index < 0}
+        type="button"
+        aria-label={alt ? `View fullscreen: ${alt}` : "View fullscreen image"}
         className={cn(
-          "group/figure flex w-full flex-col items-center justify-center gap-1.5",
-          "max-sm:-mx-4 max-sm:w-[calc(100%+(--spacing(8)))] max-sm:max-w-[unset]",
-          className
+          "group/trigger block w-full cursor-zoom-in focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+          "relative bg-card py-1 shadow-border-md sm:rounded-2xl sm:px-1 sm:squircle"
         )}
       >
-        <Lightbox.Trigger
-          index={0}
-          type="button"
-          aria-label="View fullscreen image"
-          className={cn(
-            "group/trigger block w-full cursor-zoom-in focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
-            "relative bg-card py-1 shadow-border-md sm:rounded-2xl sm:px-1 sm:squircle"
-          )}
-        >
-          {({ imageRef, morphRef }) => (
-            <>
-              <NextImage
-                ref={(node) => {
-                  imageRef(node);
-                  morphRef(node);
-                }}
-                placeholder="blur"
-                src={src}
-                alt={alt}
-                sizes="(max-width: 768px) 100vw, 720px"
-                className="h-auto w-full outline -outline-offset-1 outline-border sm:rounded-xl sm:squircle"
-              />
-              <span
-                aria-hidden
-                className={cn(
-                  buttonVariants({ variant: "glass", size: "icon-sm", rounded: true }),
-                  "absolute inset-e-3 bottom-3 cursor-default"
-                )}
-              >
-                <ArrowsExpandIcon />
-              </span>
-            </>
-          )}
-        </Lightbox.Trigger>
+        {({ imageRef, morphRef }) => (
+          <>
+            <NextImage
+              ref={(node) => {
+                imageRef(node);
+                morphRef(node);
+              }}
+              loading={loading}
+              placeholder="blur"
+              src={src}
+              alt={alt}
+              sizes="(max-width: 768px) 100vw, 720px"
+              className="h-auto w-full outline -outline-offset-1 outline-border sm:rounded-xl sm:squircle"
+            />
+            <span
+              aria-hidden
+              className={cn(
+                buttonVariants({ variant: "glass", size: "icon-sm", rounded: true }),
+                "absolute inset-e-3 bottom-3 cursor-default"
+              )}
+            >
+              <ArrowsExpandIcon />
+            </span>
+          </>
+        )}
+      </Lightbox.Trigger>
 
-        {caption && <figcaption className="mx-auto text-center text-xs text-muted-foreground">{caption}</figcaption>}
-      </figure>
-      <Lightbox.Gallery
-        items={[item]}
-        ariaLabel={alt || "Image preview"}
-        renderMedia={() => <NextImage src={src} alt={alt} sizes="100vw" preload draggable={false} />}
-      />
-    </Lightbox.Root>
+      {caption && <figcaption className="mx-auto text-center text-xs text-muted-foreground">{caption}</figcaption>}
+    </figure>
   );
 }
 

@@ -1,3 +1,4 @@
+import { PageLightbox } from "@/components/blocks/page-lightbox";
 import { getProjectSlugs } from "@/lib/projects";
 
 export function generateStaticParams() {
@@ -20,5 +21,9 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   // Template import: slug is from generateStaticParams only (dynamicParams = false).
   const { default: Post } = await import(`@/content/projects/${slug}.mdx`);
-  return <Post />;
+  return (
+    <PageLightbox key={slug} label="Case study images">
+      <Post />
+    </PageLightbox>
+  );
 }
