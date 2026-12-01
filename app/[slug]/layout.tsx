@@ -70,7 +70,7 @@ export default async function MDXLayout({ children, params }: { children: React.
 
         <aside id="meta" className="not-prose max-lg:hidden max-md:order-2" style={{ anchorName: "--meta" }}>
           <ProjectMeta role={fm.role} team={fm.team} date={fm.date} meta={fm.meta} className="mt-auto" />
-          <CaseStudyPreviews layout="grid" />
+          <CaseStudyPreviews layout="grid" className="sticky top-32 max-h-[calc(100dvh-(--spacing(36)))] overflow-y-auto" />
         </aside>
       </div>
     </PageLightbox>

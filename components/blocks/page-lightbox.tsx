@@ -131,7 +131,7 @@ export function PageImageTrigger({
   );
 }
 
-export function CaseStudyPreviews({ layout = "strip" }: { layout?: "grid" | "strip" }) {
+export function CaseStudyPreviews({ layout = "strip", className }: { layout?: "grid" | "strip"; className?: string }) {
   const registry = React.useContext(Registry);
   const desktop = useMediaQuery("lg");
   if (!registry?.images.length || desktop !== (layout === "grid")) return null;
@@ -168,7 +168,7 @@ export function CaseStudyPreviews({ layout = "strip" }: { layout?: "grid" | "str
   });
 
   return (
-    <section aria-label="Case study image previews" className={cn("not-prose min-w-0", layout === "grid" ? "mt-6" : "my-4")}>
+    <section aria-label="Case study image previews" className={cn("not-prose min-w-0", layout === "grid" ? "mt-6" : "my-4", className)}>
       <div className="mb-2 flex items-baseline justify-between text-xs text-muted-foreground">
         <span>Images</span>
         <span className="tabular-nums">{previews.length}</span>
